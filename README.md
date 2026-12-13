@@ -10,7 +10,7 @@ BriefReady is a full-stack AI-powered project analysis platform designed to help
 
 ---
 
-## Recruiter & Reviewer Quick Access
+## Reviewer Quick Access
 
 - **Live Application:** Coming Soon
 - **Source Code:** [https://github.com/priince-69/briefready](https://github.com/priince-69/briefready)
