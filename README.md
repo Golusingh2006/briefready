@@ -18,6 +18,7 @@ Follow the steps below to access and explore the BriefReady application.
 ### 1. Access the Application
 - **Live Application:** https://briefready-teal-eta.vercel.app/
 - **Source Code:** [BriefReady GitHub Repository](https://github.com/priince-69/briefready)
+  
 
 ### 2. Create a New Account
 1. Open the BriefReady application.
@@ -25,14 +26,35 @@ Follow the steps below to access and explore the BriefReady application.
 3. Enter your name, email address, and password.
 4. Complete the registration process.
 5. Once registered, proceed to the login page.
+   
 
 ### 3. Log In
 1. Open the **Login** page.
 2. Enter your registered email address.
 3. Enter your password.
 4. Click the **Login** button to access your account.
+   
 
-### 4. Explore the Application
+### 4. Alternative: Use Demo Accounts
+If you encounter any issues while creating a new account or logging into your account, you can use the following demo credentials to access the application.
+
+Demo Account 1
+
+Email: demo1@example.com
+Password: YOUR_DEMO_PASSWORD_1
+
+Demo Account 2
+
+Email: demo2@example.com
+Password: YOUR_DEMO_PASSWORD_2
+
+Note: These demo accounts are provided for reviewer access only. Please do not change their credentials or modify their account settings.
+
+
+
+
+
+### 5. Explore the Application
 After successfully logging in, you can explore BriefReady's features and functionality.
 
 Feel free to navigate through the available sections and test the application's features.
