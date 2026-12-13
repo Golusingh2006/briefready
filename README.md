@@ -1,0 +1,192 @@
+# BriefReady — AI-Powered Project Brief & Feasibility Platform
+
+**Live Demo:** Coming Soon
+
+**Repository:** [github.com/priince-69/briefready](https://github.com/priince-69/briefready)
+
+**Author:** Prince Kumar ([@priince-69](https://github.com/priince-69))
+
+BriefReady is a full-stack AI-powered project analysis platform designed to help users transform project ideas into structured briefs, evaluate project feasibility, improve their ideas with AI-powered suggestions, and generate downloadable reports.
+
+---
+
+## Recruiter & Reviewer Quick Access
+
+- **Live Application:** Coming Soon
+- **Source Code:** [https://github.com/priince-69/briefready](https://github.com/priince-69/briefready)
+- **Demo Account:** Register a new account to explore the application.
+
+---
+
+## Key Highlights
+
+- **Full-Stack Application Architecture:** Built with a React frontend and Node.js/Express REST API, supported by MongoDB.
+- **AI-Powered Project Analysis:** Uses Google Gemini AI to analyze project ideas and generate structured insights.
+- **Project Feasibility Evaluation:** Helps evaluate project feasibility, identify potential challenges, and organize project requirements.
+- **AI-Based Brief Improvement:** Allows users to refine and improve project briefs with AI-generated suggestions.
+- **Secure Authentication & Session Management:** JWT-based authentication with refresh token rotation, session handling, and protected routes.
+- **Project History & Dashboard:** Maintains previous analyses and provides project-related insights.
+- **PDF Report Generation:** Generates downloadable project feasibility reports.
+- **Responsive User Experience:** Designed to provide a clean and intuitive project analysis workflow.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React, TypeScript, Vite |
+| **Backend** | Node.js, Express.js, TypeScript |
+| **Database** | MongoDB, Mongoose |
+| **AI Integration** | Google Gemini API |
+| **Authentication** | JWT, Refresh Tokens, Session Management |
+| **API Communication** | Axios, RESTful APIs |
+| **Security** | Helmet, CORS, Rate Limiting, Request Validation |
+| **PDF Generation** | jsPDF |
+| **Development Tools** | npm, Git, GitHub |
+
+---
+
+## Core Features
+
+1. **Secure User Authentication**
+   - User registration and login.
+   - JWT-based authentication.
+   - Refresh token rotation and session management.
+   - Secure logout and session revocation.
+
+2. **AI-Powered Project Analysis**
+   - Analyze project ideas using Google Gemini AI.
+   - Generate structured project briefs.
+   - Evaluate project feasibility and identify important considerations.
+
+3. **Interactive Brief Editing & Improvement**
+   - Edit generated project brief sections.
+   - Improve project descriptions with AI.
+   - Maintain improvement and version history.
+
+4. **Project Dashboard & Analysis History**
+   - View previous project analyses.
+   - Manage saved analysis records.
+   - Access dashboard analytics and project insights.
+
+5. **PDF Feasibility Reports**
+   - Generate structured feasibility reports.
+   - Download reports as PDF documents.
+
+---
+
+## System Architecture
+
+```text
+┌──────────────────────┐       HTTP / JSON        ┌─────────────────────────┐
+│    React Frontend    │ ◄──────────────────────► │   Express.js REST API   │
+│  (UI, State, Auth)   │                           │ (Auth, Analysis, APIs)  │
+└──────────────────────┘                           └───────────┬─────────────┘
+                                                               │
+                                        ┌──────────────────────┴──────────────────────┐
+                                        ▼                                             ▼
+                          ┌───────────────────────────┐                 ┌───────────────────────────┐
+                          │       MongoDB Atlas       │                 │      Google Gemini AI     │
+                          │ (Users, Projects, History)│                │ (Analysis & Improvements) │
+                          └───────────────────────────┘                 └───────────────────────────┘
+```
+
+---
+
+## Local Setup & Installation
+
+### Prerequisites
+
+- Node.js
+- npm
+- MongoDB Atlas account or MongoDB connection URI
+- Google Gemini API Key
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/priince-69/briefready.git
+cd briefready
+```
+
+### 2. Configure Backend Environment Variables
+
+Create a `.env` file inside the `server` directory:
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+### 3. Install Dependencies & Run Backend
+
+```bash
+cd server
+npm install
+npm run dev
+```
+
+### 4. Configure Frontend Environment Variables
+
+Create a `.env` file inside the `client` directory:
+
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+### 5. Install Dependencies & Run Frontend
+
+Open a new terminal:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+The application will typically be available at:
+
+- **Frontend:** http://localhost:5173
+- **Backend:** http://localhost:5000
+
+---
+
+## Security
+
+BriefReady implements multiple backend security measures:
+
+- JWT access token expiration.
+- Hashed refresh token storage.
+- Refresh token rotation and replay protection.
+- Session revocation on password changes.
+- Login and registration rate limiting.
+- Helmet security headers.
+- CORS configuration.
+- Request body size limits.
+- Centralized error handling.
+- Password validation.
+
+---
+
+## Future Roadmap
+
+- [ ] Email verification during registration.
+- [ ] More advanced AI-powered feasibility insights.
+- [ ] Enhanced project collaboration features.
+- [ ] Additional report customization options.
+- [ ] Cloud deployment and production monitoring.
+
+---
+
+## Connect with Me
+
+- **GitHub:** [github.com/priince-69](https://github.com/priince-69)
+- **Project Repository:** [BriefReady](https://github.com/priince-69/briefready)
+
+---
+
+**Built with passion by Prince Kumar and Golu Kumar**
