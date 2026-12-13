@@ -41,12 +41,12 @@ If you encounter any issues while creating a new account or logging into your ac
 Demo Account 1
 
 Email: demo1@example.com
-Password: YOUR_DEMO_PASSWORD_1
+Password:Briefready@2026
 
 Demo Account 2
 
 Email: demo2@example.com
-Password: YOUR_DEMO_PASSWORD_2
+Password: Briefready@2026
 
 Note: These demo accounts are provided for reviewer access only. Please do not change their credentials or modify their account settings.
 
