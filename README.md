@@ -1,6 +1,6 @@
 # BriefReady — AI-Powered Project Brief & Feasibility Platform
 
-**Live Demo:** Coming Soon
+**Live Demo:** https://briefready-teal-eta.vercel.app/
 
 **Repository:** [github.com/priince-69/briefready](https://github.com/priince-69/briefready)
 
