@@ -9,6 +9,41 @@
 BriefReady is a full-stack AI-powered project analysis platform designed to help users transform project ideas into structured briefs, evaluate project feasibility, improve their ideas with AI-powered suggestions, and generate downloadable reports.
 
 ---
+## Reviewer Guide
+
+Follow the steps below to access and explore the BriefReady application.
+
+### 1. Access the Application
+- **Live Application:** Coming Soon
+- **Source Code:** [BriefReady GitHub Repository](https://github.com/priince-69/briefready)
+
+### 2. Create a New Account
+1. Open the BriefReady application.
+2. Navigate to the **Sign Up / Register** page.
+3. Enter your name, email address, and password.
+4. Complete the registration process.
+5. Once registered, proceed to the login page.
+
+### 3. Log In
+1. Open the **Login** page.
+2. Enter your registered email address.
+3. Enter your password.
+4. Click the **Login** button to access your account.
+
+### 4. Explore the Application
+After successfully logging in, you can explore BriefReady's features and functionality.
+
+Feel free to navigate through the available sections and test the application's features.
+
+### Reviewer Notes
+- Reviewers can create their own accounts; no predefined demo credentials are required.
+- Please use a valid email address during registration.
+- If you encounter any issues while registering or logging in, please refer to the application's GitHub repository.
+
+**Thank you for reviewing BriefReady!**
+
+
+
 
 ## Reviewer Quick Access
 
