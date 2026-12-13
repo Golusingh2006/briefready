@@ -2,11 +2,11 @@
 import {rateLimit} from "express-rate-limit";
 
 export const loginLimiter = rateLimit({
-  windowMs: 5 * 60 * 1000,
+  windowMs: 1 * 60 * 1000,
   limit: 5,
   message: {
     success: false,
-    message: "Too many login attempts. Please try again after 5 minutes.",
+    message: "Too many login attempts. Please try again after 1 minutes.",
   },
   standardHeaders: "draft-8",
   legacyHeaders: false,
