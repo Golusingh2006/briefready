@@ -6,6 +6,8 @@
 
 **Author:** Prince Kumar ([@priince-69](https://github.com/priince-69))
 
+**How to use :** https://docs.google.com/presentation/d/1SAeQ7zRjhQ44nIbem_E6l5vDp52niI89/edit?usp=sharing&ouid=105009681874906963471&rtpof=true&sd=true
+
 
 BriefReady is a full-stack AI-powered project analysis platform designed to help users transform project ideas into structured briefs, evaluate project feasibility, improve their ideas with AI-powered suggestions, and generate downloadable reports.
 
