@@ -45,6 +45,7 @@ Feel free to navigate through the available sections and test the application's 
 **Thank you for reviewing BriefReady!**
 
 
+---
 ## Reviewer Quick Access
 
 - **Live Application:** https://briefready-teal-eta.vercel.app/
