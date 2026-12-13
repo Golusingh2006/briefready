@@ -255,7 +255,7 @@ export function EditableBriefSection({
                 type="button"
                 onClick={() => void handleImprove()}
                 isLoading={isImproving}
-                disabled={!instructions.trim() || isApplying}
+                
               >
                 <Sparkles className="h-4 w-4" />
                 Improve Brief with AI

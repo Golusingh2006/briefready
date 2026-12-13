@@ -7,32 +7,70 @@ import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Input, Textarea } from '@/components/ui/Input'
 import { contactFormSchema, type ContactFormValues } from '@/schemas/analysis.schema'
+import emailjs from "@emailjs/browser";
+
 
 
 export function ContactPage() {
-  const [submitted, setSubmitted] = useState(false)
+
+   const [submitted, setSubmitted] = useState(false);
 
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<ContactFormValues>({
-    resolver: zodResolver(contactFormSchema),
+  } = useForm({
     defaultValues: {
-      name: '',
-      email: '',
-      subject: '',
-      message: '',
+      name: "",
+      email: "",
+      subject: "",
+      message: "",
     },
-  })
+  });
 
-  const onSubmit = async (values: ContactFormValues) => {
-    await new Promise((resolve) => setTimeout(resolve, 450))
-    setSubmitted(true)
-    toast.success(`Message received from ${values.name}. We will reply shortly.`)
-    reset()
-  }
+   const onSubmit = async (data) => {
+    try {
+      // Validate environment variables
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+      if (!serviceId || !templateId || !publicKey) {
+        throw new Error("EmailJS configuration is missing.");
+      }
+
+      // Prepare client details for email
+      const templateParams = {
+        name: data.name,
+        email: data.email,
+        subject: data.subject,
+        message: data.message,
+        to_email: "singh9334688382@gmail.com",
+      };
+
+      // Send email
+      await emailjs.send(
+        serviceId,
+        templateId,
+        templateParams,
+        publicKey
+      );
+
+      // Update UI only after successful sending
+      setSubmitted(true);
+      reset();
+
+      toast.success("Message sent successfully!");
+
+    } catch (error) {
+      console.error("Email sending error:", error);
+
+      toast.error(
+        "Unable to send your message. Please try again."
+      );
+    }
+  };
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
@@ -87,76 +125,167 @@ export function ContactPage() {
         </div>
 
         <div className="lg:col-span-7">
-          <Card>
-            <CardHeader>
-              <CardTitle>Send us a message</CardTitle>
-              <CardDescription>Complete the form below and we will follow up by email.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              {submitted ? (
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-6 text-center">
-                  <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-700" />
-                  <h2 className="mt-3 text-base font-semibold text-emerald-950">Message Sent</h2>
-                  <p className="mt-1 text-sm text-emerald-800">
-                    Thank you for reaching out to BriefReady. Our team will respond shortly.
+           <Card>
+      <CardHeader>
+        <CardTitle>Send us a message</CardTitle>
+        <CardDescription>
+          Complete the form below and we will follow up by email.
+        </CardDescription>
+      </CardHeader>
+
+      <CardContent>
+        {submitted ? (
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-6 text-center">
+            <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-700" />
+
+            <h2 className="mt-3 text-base font-semibold text-emerald-950">
+              Message Sent
+            </h2>
+
+            <p className="mt-1 text-sm text-emerald-800">
+              Thank you for reaching out to BriefReady. Our team will respond shortly.
+            </p>
+
+            <Button
+              variant="secondary"
+              size="sm"
+              className="mt-4"
+              onClick={() => setSubmitted(false)}
+            >
+              Send Another Message
+            </Button>
+          </div>
+        ) : (
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="space-y-4"
+            noValidate
+          >
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+              {/* Name */}
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="contact-name"
+                  className="block text-xs font-medium text-slate-700"
+                >
+                  Name
+                </label>
+
+                <Input
+                  id="contact-name"
+                  placeholder="Your full name"
+                  {...register("name", {
+                    required: "Name is required",
+                    minLength: {
+                      value: 2,
+                      message: "Name must contain at least 2 characters",
+                    },
+                  })}
+                />
+
+                {errors.name && (
+                  <p className="text-xs text-red-600">
+                    {errors.name.message}
                   </p>
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    className="mt-4"
-                    onClick={() => setSubmitted(false)}
-                  >
-                    Send Another Message
-                  </Button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div className="space-y-1.5">
-                      <label htmlFor="contact-name" className="block text-xs font-medium text-slate-700">
-                        Name
-                      </label>
-                      <Input id="contact-name" placeholder="Your full name" {...register('name')} />
-                      {errors.name && <p className="text-xs text-red-600">{errors.name.message}</p>}
-                    </div>
+                )}
+              </div>
 
-                    <div className="space-y-1.5">
-                      <label htmlFor="contact-email" className="block text-xs font-medium text-slate-700">
-                        Email
-                      </label>
-                      <Input id="contact-email" type="email" placeholder="you@company.com" {...register('email')} />
-                      {errors.email && <p className="text-xs text-red-600">{errors.email.message}</p>}
-                    </div>
-                  </div>
+              {/* Email */}
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="contact-email"
+                  className="block text-xs font-medium text-slate-700"
+                >
+                  Email
+                </label>
 
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-subject" className="block text-xs font-medium text-slate-700">
-                      Subject
-                    </label>
-                    <Input id="contact-subject" placeholder="How can we help?" {...register('subject')} />
-                    {errors.subject && <p className="text-xs text-red-600">{errors.subject.message}</p>}
-                  </div>
+                <Input
+                  id="contact-email"
+                  type="email"
+                  placeholder="you@company.com"
+                  {...register("email", {
+                    required: "Email is required",
+                    pattern: {
+                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                      message: "Enter a valid email address",
+                    },
+                  })}
+                />
 
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-message" className="block text-xs font-medium text-slate-700">
-                      Message
-                    </label>
-                    <Textarea
-                      id="contact-message"
-                      rows={5}
-                      placeholder="Tell us about your team or question..."
-                      {...register('message')}
-                    />
-                    {errors.message && <p className="text-xs text-red-600">{errors.message.message}</p>}
-                  </div>
+                {errors.email && (
+                  <p className="text-xs text-red-600">
+                    {errors.email.message}
+                  </p>
+                )}
+              </div>
+            </div>
 
-                  <Button type="submit" isLoading={isSubmitting}>
-                    Submit Message
-                  </Button>
-                </form>
+            {/* Subject */}
+            <div className="space-y-1.5">
+              <label
+                htmlFor="contact-subject"
+                className="block text-xs font-medium text-slate-700"
+              >
+                Subject
+              </label>
+
+              <Input
+                id="contact-subject"
+                placeholder="How can we help?"
+                {...register("subject", {
+                  required: "Subject is required",
+                })}
+              />
+
+              {errors.subject && (
+                <p className="text-xs text-red-600">
+                  {errors.subject.message}
+                </p>
               )}
-            </CardContent>
-          </Card>
+            </div>
+
+            {/* Message */}
+            <div className="space-y-1.5">
+              <label
+                htmlFor="contact-message"
+                className="block text-xs font-medium text-slate-700"
+              >
+                Message
+              </label>
+
+              <Textarea
+                id="contact-message"
+                rows={5}
+                placeholder="Tell us about your team or question..."
+                {...register("message", {
+                  required: "Message is required",
+                  minLength: {
+                    value: 10,
+                    message: "Message must contain at least 10 characters",
+                  },
+                })}
+              />
+
+              {errors.message && (
+                <p className="text-xs text-red-600">
+                  {errors.message.message}
+                </p>
+              )}
+            </div>
+
+            {/* Submit Button */}
+            <Button
+              type="submit"
+              isLoading={isSubmitting}
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Sending..." : "Submit Message"}
+            </Button>
+          </form>
+        )}
+      </CardContent>
+    </Card>
         </div>
       </div>
     </div>

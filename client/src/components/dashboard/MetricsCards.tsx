@@ -23,7 +23,7 @@ export function MetricsCards({ metrics }: MetricsCardsProps) {
     {
       label: 'Complete Projects',
       value: metrics.completeProjects.toString(),
-      hint: 'Score 80+ ready for build',
+      hint: 'Score 40+ ready for build',
       icon: CheckCircle2,
     },
     {

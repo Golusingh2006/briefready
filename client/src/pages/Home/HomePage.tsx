@@ -118,10 +118,10 @@ export function HomePage() {
     <div className="bg-[#FAFAFB]">
       {/* Hero Section */}
       <section className="border-b border-slate-200/80 bg-white">
-        <div className="mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-10 sm:pb-24 sm:pt-20 lg:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <Badge variant="indigo" className="mb-5">
-              <Sparkles className="h-3 w-3" />
+              <Sparkles className="h-5 w-3" />
               Built for Freelancers, Agencies & Engineering Teams
             </Badge>
             <h1 className="text-3xl font-bold tracking-tight text-[#0F172A] sm:text-5xl sm:leading-[1.12]">

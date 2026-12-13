@@ -119,13 +119,7 @@ export function LoginPage() {
                     Password
                   </label>
 
-                  <button
-                    type="button"
-                    onClick={() => setForgotOpen((prev) => !prev)}
-                    className="text-xs font-medium text-[#1E1B4B] hover:underline"
-                  >
-                    Forgot password?
-                  </button>
+                 
                 </div>
 
                 <Input

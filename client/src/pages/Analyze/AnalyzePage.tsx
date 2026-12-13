@@ -213,7 +213,7 @@ export function AnalyzePage() {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-semibold text-[#0F172A]">
-                        Score: {completedAnalysis.completenessScore}/100
+                        Score: {completedAnalysis.completenessScore }/100
                       </span>
                       <ProjectStatusBadge status={completedAnalysis.status} />
                     </div>

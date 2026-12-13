@@ -194,7 +194,7 @@ export function DeliverablesChecklist({ items, onSaveChecklist }: DeliverablesCh
             />
             Client Confirmed
           </label>
-          <Button type="submit" variant="secondary" size="md" disabled={!newTitle.trim() || isSaving}>
+          <Button type="submit" variant="secondary" size="md" >
             <Plus className="h-4 w-4" />
             Add Item
           </Button>

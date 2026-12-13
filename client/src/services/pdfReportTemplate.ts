@@ -305,7 +305,7 @@ export function buildFeasibilityPdfDocument(report: FeasibilityReportData): jsPD
     ['Prepared By', report.cover.preparedBy],
     ['Report Generation Date', report.cover.generatedDate],
     ['Document Version', report.cover.version],
-    ['Requirement Readiness Score', `${report.completenessAssessment.overallScore} / 100 (${report.completenessAssessment.isPreliminary ? 'Preliminary' : 'Verified'})`],
+    ['Requirement Readiness Score', `${report.completenessAssessment.overallScore } / 100 (${report.completenessAssessment.isPreliminary ? 'Preliminary' : 'Verified'})`],
   ]
 
   let my = metaTop + 28
