@@ -13,11 +13,11 @@ export const loginLimiter = rateLimit({
 });
 
 export const registerLimiter = rateLimit({
-  windowMs: 60 * 60 * 1000,
+  windowMs: 1 * 60 * 1000,
   limit: 5,
   message: {
     success: false,
-    message: "Too many registration attempts. Please try again after one hour.",
+    message: "Too many registration attempts. Please try again after 1 minute.",
   },
   standardHeaders: "draft-8",
   legacyHeaders: false,
