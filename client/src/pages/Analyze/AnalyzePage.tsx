@@ -6,7 +6,7 @@ import { ArrowRight, Eraser, Eye, FileText, Loader2, Sparkles } from 'lucide-rea
 import { toast } from 'sonner'
 import { HighlightedRequestPreview } from '@/components/analysis/HighlightedRequestPreview'
 import { ProjectStatusBadge } from '@/components/common/StatusBadge'
-import { Badge } from '@/components/ui/Badge'
+
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Input, Textarea } from '@/components/ui/Input'
@@ -41,7 +41,7 @@ export function AnalyzePage() {
   })
 
   const watchedRequest = watch('originalRequest') || ''
-  const watchedChannel = watch('sourceChannel') || 'WhatsApp'
+
 
   const handleLoadExample = () => {
     const preset = EXAMPLE_CLIENT_REQUESTS[exampleIndex % EXAMPLE_CLIENT_REQUESTS.length]
@@ -98,9 +98,7 @@ export function AnalyzePage() {
         <Card className="lg:col-span-6">
           <CardHeader>
             <CardTitle>Client Request Input</CardTitle>
-            <CardDescription>
-              Copy directly from WhatsApp, email, or Slack.
-            </CardDescription>
+            
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
@@ -117,21 +115,7 @@ export function AnalyzePage() {
                   {errors.title && <p className="text-xs text-red-600">{errors.title.message}</p>}
                 </div>
 
-                <div className="space-y-1.5">
-                  <label htmlFor="source-channel" className="block text-xs font-medium text-slate-700">
-                    Channel
-                  </label>
-                  <select
-                    id="source-channel"
-                    className="flex h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-[#0F172A] focus-visible:border-[#1E1B4B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E1B4B]/15"
-                    {...register('sourceChannel')}
-                  >
-                    <option value="WhatsApp">WhatsApp</option>
-                    <option value="Email">Email</option>
-                    <option value="Slack">Slack</option>
-                    <option value="Direct">Direct</option>
-                  </select>
-                </div>
+                
               </div>
 
               <div className="space-y-1.5">
@@ -186,7 +170,7 @@ export function AnalyzePage() {
                 Preserved verbatim as provided by your client.
               </CardDescription>
             </div>
-            <Badge variant="neutral">{watchedChannel}</Badge>
+           
           </CardHeader>
           <CardContent className="flex flex-1 flex-col justify-between gap-5">
             {isAnalyzing ? (

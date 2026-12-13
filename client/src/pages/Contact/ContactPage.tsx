@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { CheckCircle2, Mail, MapPin, MessageSquare } from 'lucide-react'
+import { CheckCircle2, Mail, MapPin, MessageSquare,UsersCollaboration } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Input, Textarea } from '@/components/ui/Input'
 import { contactFormSchema, type ContactFormValues } from '@/schemas/analysis.schema'
+
 
 export function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
@@ -51,14 +52,28 @@ export function ContactPage() {
               <Mail className="mt-0.5 h-4 w-4 text-[#1E1B4B]" />
               <div>
                 <p className="text-xs font-semibold text-[#0F172A]">Support Email</p>
-                <p className="text-xs text-slate-500">support@briefready.io</p>
+                <p className="text-xs text-slate-500">singh9334688382@gmail.com</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <MessageSquare className="mt-0.5 h-4 w-4 text-[#1E1B4B]" />
               <div>
-                <p className="text-xs font-semibold text-[#0F172A]">Sales & Agencies</p>
-                <p className="text-xs text-slate-500">Custom onboarding for agencies & studios</p>
+                <p className="text-xs font-semibold text-[#0F172A]">TEAM </p>
+                <p className="text-xs text-slate-500">ASYNC AWAIT</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <UsersCollaboration className="mt-0.5 h-4 w-4 text-[#1E1B4B]" />
+              <div>
+                <p className="text-xs font-semibold text-[#0F172A]">TEAM MEMBER</p>
+                <p className="text-xs text-slate-500"><ul>
+                  <li>
+                    Golu Kumar
+                  </li>
+                  <li>
+                    Prince Kumar
+                  </li>
+                </ul></p>
               </div>
             </div>
             <div className="flex items-start gap-3">
