@@ -17,7 +17,7 @@ export function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const [serverError, setServerError] = useState('')
-  const [forgotOpen, setForgotOpen] = useState(false)
+  
 
   const redirectTo =
     (location.state as { from?: string } | null)?.from || '/dashboard'
@@ -136,13 +136,6 @@ export function LoginPage() {
                   </p>
                 )}
               </div>
-
-              {forgotOpen && (
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
-                  Password reset requests are handled through your workspace
-                  administrator or account settings once signed in.
-                </div>
-              )}
 
               <div className="flex items-center gap-2">
                 <input
