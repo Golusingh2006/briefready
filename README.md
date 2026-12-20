@@ -4,7 +4,7 @@
 
 **Repository:** [github.com/priince-69/briefready](https://github.com/priince-69/briefready)
 
-**Author:** Prince Kumar ([@priince-69](https://github.com/priince-69)) && ([@Golusingh2006](https://github.com/golusingh2006))
+**Author:** Prince Kumar ([@priince-69](https://github.com/priince-69)) && **Golu Kumar** ([@Golusingh2006](https://github.com/golusingh2006))
 
 **How to use :** https://docs.google.com/presentation/d/1SAeQ7zRjhQ44nIbem_E6l5vDp52niI89/edit?usp=sharing&ouid=105009681874906963471&rtpof=true&sd=true
 
